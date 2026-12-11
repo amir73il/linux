@@ -393,13 +393,14 @@ int exfat_getattr(const struct mnt_idmap *idmap, const struct path *path,
 
 int exfat_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 {
+	fa->fsx_valid = true;
+
 	/*
 	 * exFAT compares filenames through an upcase table, so lookup
 	 * is always case-insensitive. Long names are stored in UTF-16
 	 * with case intact; CASENONPRESERVING stays clear.
 	 */
 	fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-	fa->flags |= FS_CASEFOLD_FL;
 	return 0;
 }
 

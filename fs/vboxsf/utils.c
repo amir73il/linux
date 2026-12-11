@@ -591,9 +591,9 @@ int vboxsf_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 {
 	struct vboxsf_sbi *sbi = VBOXSF_SBI(dentry->d_sb);
 
-	if (sbi->case_insensitive) {
+	fa->fsx_valid = true;
+
+	if (sbi->case_insensitive)
 		fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-		fa->flags |= FS_CASEFOLD_FL;
-	}
 	return 0;
 }

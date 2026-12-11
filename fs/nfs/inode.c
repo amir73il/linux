@@ -1121,10 +1121,10 @@ int nfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 {
 	struct inode *inode = d_inode(dentry);
 
-	if (nfs_server_capable(inode, NFS_CAP_CASE_INSENSITIVE)) {
+	fa->fsx_valid = true;
+
+	if (nfs_server_capable(inode, NFS_CAP_CASE_INSENSITIVE))
 		fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-		fa->flags |= FS_CASEFOLD_FL;
-	}
 	if (nfs_server_capable(inode, NFS_CAP_CASE_NONPRESERVING))
 		fa->fsx_xflags |= FS_XFLAG_CASENONPRESERVING;
 	return 0;

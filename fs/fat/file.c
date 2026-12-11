@@ -434,6 +434,8 @@ int fat_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 	struct msdos_sb_info *sbi = MSDOS_SB(dentry->d_sb);
 	bool case_sensitive;
 
+	fa->fsx_valid = true;
+
 	/*
 	 * FAT filesystems are case-insensitive by default. VFAT
 	 * becomes case-sensitive when mounted with 'check=strict',
@@ -451,14 +453,11 @@ int fat_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 
 	if (!case_sensitive) {
 		fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-		fa->flags |= FS_CASEFOLD_FL;
 		if (!sbi->options.isvfat)
 			fa->fsx_xflags |= FS_XFLAG_CASENONPRESERVING;
 	}
-	if (d_inode(dentry)->i_flags & S_IMMUTABLE) {
+	if (d_inode(dentry)->i_flags & S_IMMUTABLE)
 		fa->fsx_xflags |= FS_XFLAG_IMMUTABLE;
-		fa->flags |= FS_IMMUTABLE_FL;
-	}
 	return 0;
 }
 EXPORT_SYMBOL_GPL(fat_fileattr_get);

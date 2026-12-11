@@ -255,10 +255,10 @@ int isofs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 {
 	struct isofs_sb_info *sbi = ISOFS_SB(dentry->d_sb);
 
-	if (sbi->s_check == 'r') {
+	fa->fsx_valid = true;
+
+	if (sbi->s_check == 'r')
 		fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-		fa->flags |= FS_CASEFOLD_FL;
-	}
 	if (!sbi->s_joliet_level && !sbi->s_rock &&
 	    (sbi->s_mapping == 'n' || sbi->s_mapping == 'a'))
 		fa->fsx_xflags |= FS_XFLAG_CASENONPRESERVING;

@@ -206,7 +206,7 @@ int cifs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
 		rc = cifs_fileattr_get(dentry, &current_fa);
 		if (rc)
 			return rc;
-		if (current_fa.flags & FS_CASEFOLD_FL)
+		if (current_fa.fsx_xflags & FS_XFLAG_CASEFOLD)
 			allowed |= FS_CASEFOLD_FL;
 	}
 	if (fa->flags & ~allowed)

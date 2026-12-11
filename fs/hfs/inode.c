@@ -722,13 +722,14 @@ static int hfs_file_fsync(struct file *filp, loff_t start, loff_t end,
 
 int hfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 {
+	fa->fsx_valid = true;
+
 	/*
 	 * HFS compares filenames using Mac OS Roman case folding, so
 	 * lookup is always case-insensitive. Names are stored on disk
 	 * with case intact; CASENONPRESERVING stays clear.
 	 */
 	fa->fsx_xflags |= FS_XFLAG_CASEFOLD;
-	fa->flags |= FS_CASEFOLD_FL;
 	return 0;
 }
 
