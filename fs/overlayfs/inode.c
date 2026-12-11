@@ -631,7 +631,7 @@ static int ovl_security_fileattr(const struct path *realpath, struct file_kattr 
 	if (set)
 		cmd = fa->fsx_valid ? FS_IOC_FSSETXATTR : FS_IOC_SETFLAGS;
 	else
-		cmd = fa->fsx_valid ? FS_IOC_FSGETXATTR : FS_IOC_GETFLAGS;
+		cmd = fa->want_fsx ? FS_IOC_FSGETXATTR : FS_IOC_GETFLAGS;
 
 	err = security_file_ioctl(file, cmd, 0);
 	fput(file);

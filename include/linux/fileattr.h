@@ -55,9 +55,15 @@ struct file_kattr {
 	u32	fsx_nextents;	/* nextents field value (get)	*/
 	u32	fsx_projid;	/* project identifier (get/set) */
 	u32	fsx_cowextsize;	/* CoW extsize field value (get/set)*/
-	/* selectors: */
+	/*
+	 * selectors:
+	 * set: which of ->flags or ->fsx_* the request is using.
+	 * get: which of ->flags or ->fsx_* the filesystem has filled.
+	 */
 	bool	flags_valid:1;
 	bool	fsx_valid:1;
+	/* get: caller invoked FS_IOC_FSGETXATTR/file_getattr() API */
+	bool	want_fsx:1;
 };
 
 int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __user *ufa);

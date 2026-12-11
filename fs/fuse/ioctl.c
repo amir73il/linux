@@ -512,7 +512,7 @@ int fuse_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 	if (IS_ERR(ff))
 		return PTR_ERR(ff);
 
-	if (fa->flags_valid) {
+	if (!fa->want_fsx) {
 		err = fuse_priv_ioctl(inode, ff, FS_IOC_GETFLAGS,
 				      &flags, sizeof(flags));
 		if (err)

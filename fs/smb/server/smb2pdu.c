@@ -3697,7 +3697,7 @@ static bool smb2_parent_compressed(struct ksmbd_tree_connect *tcon,
 				   const struct path *path)
 {
 	struct dentry *parent = dget_parent(path->dentry);
-	struct file_kattr fa = { .flags_valid = true };
+	struct file_kattr fa = {};
 	struct xattr_dos_attrib da;
 	bool compressed = false;
 	int rc;
@@ -8087,7 +8087,7 @@ static int smb2_get_info_filesystem(struct ksmbd_work *work,
 	case FS_ATTRIBUTE_INFORMATION:
 	{
 		FILE_SYSTEM_ATTRIBUTE_INFO *info;
-		struct file_kattr fa = {};
+		struct file_kattr fa = { .want_fsx = true };
 		size_t sz;
 		u32 attrs;
 		int err;

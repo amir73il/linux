@@ -103,6 +103,10 @@ int vfs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
 	if (error)
 		return error;
 
+	/* The filesystem sets these to report which fields it has filled */
+	fa->flags_valid = false;
+	fa->fsx_valid = false;
+
 	return inode->i_op->fileattr_get(dentry, fa);
 }
 EXPORT_SYMBOL(vfs_fileattr_get);
@@ -282,7 +286,8 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
 		     struct file_kattr *fa)
 {
 	struct inode *inode = d_inode(dentry);
-	struct file_kattr old_ma = {};
+	/* Get old attributes with the same API as the set request */
+	struct file_kattr old_ma = { .want_fsx = !fa->flags_valid };
 	int err;
 
 	if (!inode->i_op->fileattr_set)
@@ -325,7 +330,7 @@ EXPORT_SYMBOL(vfs_fileattr_set);
 
 int ioctl_getflags(struct file *file, unsigned int __user *argp)
 {
-	struct file_kattr fa = { .flags_valid = true }; /* hint only */
+	struct file_kattr fa = {};
 	int err;
 
 	err = vfs_fileattr_get(file->f_path.dentry, &fa);
@@ -356,7 +361,7 @@ int ioctl_setflags(struct file *file, unsigned int __user *argp)
 
 int ioctl_fsgetxattr(struct file *file, void __user *argp)
 {
-	struct file_kattr fa = { .fsx_valid = true }; /* hint only */
+	struct file_kattr fa = { .want_fsx = true };
 	int err;
 
 	err = vfs_fileattr_get(file->f_path.dentry, &fa);
@@ -391,7 +396,7 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __user *, filename,
 	struct path filepath __free(path_put) = {};
 	unsigned int lookup_flags = 0;
 	struct file_attr fattr;
-	struct file_kattr fa = { .fsx_valid = true }; /* hint only */
+	struct file_kattr fa = { .want_fsx = true };
 	int error;
 
 	BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);

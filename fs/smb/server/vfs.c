@@ -2370,7 +2370,7 @@ int ksmbd_vfs_inherit_posix_acl(const struct mnt_idmap *idmap,
 void ksmbd_vfs_update_compressed_fattr(struct dentry *dentry, __le32 *fattr)
 {
 	int rc;
-	struct file_kattr fa = { .flags_valid = true };
+	struct file_kattr fa = {};
 
 	rc = vfs_fileattr_get(dentry, &fa);
 	if (rc)
@@ -2382,7 +2382,7 @@ void ksmbd_vfs_update_compressed_fattr(struct dentry *dentry, __le32 *fattr)
 
 int ksmbd_vfs_get_compression(struct ksmbd_file *fp, u16 *fmt)
 {
-	struct file_kattr fa = { .flags_valid = true };
+	struct file_kattr fa = {};
 	int rc;
 
 	rc = vfs_fileattr_get(fp->filp->f_path.dentry, &fa);
@@ -2412,7 +2412,7 @@ static int __ksmbd_vfs_set_compression(struct ksmbd_work *work,
 				       bool check_access)
 {
 	const struct cred *saved_cred = NULL;
-	struct file_kattr fa;
+	struct file_kattr fa = {};
 	struct dentry *dentry = fp->filp->f_path.dentry;
 	const struct mnt_idmap *idmap = file_mnt_idmap(fp->filp);
 	u32 flags;
