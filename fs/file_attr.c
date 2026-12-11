@@ -294,7 +294,7 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
 			fa->fsx_projid = old_ma.fsx_projid;
 			fa->fsx_cowextsize = old_ma.fsx_cowextsize;
 		} else {
-			fa->flags |= old_ma.flags & ~FS_COMMON_FL;
+			fa->flags |= old_ma.flags & ~FS_FSXATTR_SET_FL;
 		}
 
 		err = fileattr_set_prepare(inode, &old_ma, fa);
