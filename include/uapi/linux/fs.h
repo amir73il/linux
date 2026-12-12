@@ -256,6 +256,9 @@ struct file_attr {
 #define FS_XFLAG_VERITY		0x00020000	/* fs-verity enabled */
 #define FS_XFLAG_CASEFOLD	0x00040000	/* case-insensitive lookups */
 #define FS_XFLAG_CASENONPRESERVING 0x00080000	/* case not preserved (ro) */
+#define FS_XFLAG_COMPR		0x00100000	/* compress file */
+#define FS_XFLAG_ENCRYPT	0x00200000	/* encrypted file (ro) */
+
 #define FS_XFLAG_HASATTR	0x80000000	/* no DIFLAG for this	*/
 
 /* the read-only stuff doesn't really belong here, but any other place is
