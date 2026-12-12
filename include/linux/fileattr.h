@@ -16,12 +16,12 @@
 
 /* Flags that can be changed via FS_IOC_FSSETXATTR and file_setattr() */
 #define FS_FSXATTR_SET_FL \
-	(FS_COMMON_FL & ~(FS_VERITY_FL | FS_CASEFOLD_FL))
+	(FS_COMMON_FL & ~FS_VERITY_FL)
 
 /* Read-only inode flags */
 #define FS_XFLAG_RDONLY_MASK \
 	(FS_XFLAG_PREALLOC | FS_XFLAG_HASATTR | FS_XFLAG_VERITY | \
-	 FS_XFLAG_CASEFOLD | FS_XFLAG_CASENONPRESERVING)
+	 FS_XFLAG_CASENONPRESERVING)
 
 /* Flags to indicate valid value of fsx_ fields */
 #define FS_XFLAG_VALUES_MASK \
